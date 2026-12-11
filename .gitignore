@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Secrets (holds your GitHub token and model API key)
+.env
+.env.*
+!.env.example
+
+# Local state written by the seed script
+seeded-prs.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build output and caches
+dist/
+.cache/
+*.tsbuildinfo
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

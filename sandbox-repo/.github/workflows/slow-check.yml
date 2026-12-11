@@ -1,0 +1,9 @@
+name: Slow check
+on:
+  pull_request:
+jobs:
+  slow:
+    if: startsWith(github.head_ref, 'scenario/slow')
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 150

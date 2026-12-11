@@ -1,0 +1,21 @@
+{
+  "name": "pr-agent-playground",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed": "tsx --env-file=.env scripts/seed.ts",
+    "start": "tsx --env-file=.env server.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "nanosaas": "^0.15.0",
+    "openloops": "^0.27.0",
+    "openloops-github-pr": "file:../../openloops-github-pr/openloops-github-pr-0.1.0.tgz"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
