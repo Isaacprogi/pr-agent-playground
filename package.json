@@ -11,7 +11,7 @@
   "dependencies": {
     "nanosaas": "^0.15.0",
     "openloops": "^0.27.0",
-    "openloops-github-pr": "file:../../openloops-github-pr/openloops-github-pr-0.1.0.tgz"
+    "openloops-github-pr": "^0.1.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

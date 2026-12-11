@@ -5,15 +5,22 @@ A sandbox repo with ready-made pull requests, and a chat page, to test `openloop
 ## 1. Setup (about 10 minutes)
 
 1. **Create the sandbox repo on GitHub.** Name it `pr-sandbox`, and tick "Add a README" (it needs a default branch). Public is simplest.
+
 2. **Make a GitHub token** that can use that repo.
    - Fine-grained: select only `pr-sandbox`, with Contents, Pull requests and Workflows set to Read and write, and Actions set to Read.
    - Classic: scopes `repo` and `workflow`.
-3. **Start MongoDB:** `docker run -d -p 27017:27017 mongo:7`
-4. **Place this folder** next to the package folder, so `../openloops-github-pr/openloops-github-pr-0.1.0.tgz` exists. Run `npm pack` in the package folder to make the .tgz. Once the package is published, replace that path in `package.json` with `"openloops-github-pr": "^0.1.0"`.
-5. `npm install`
-6. Copy `.env.example` to `.env` and fill in `GITHUB_TOKEN`, `OPENAI_API_KEY`, and the three repo lines (`your-user/pr-sandbox`).
-7. **Seed the PRs:** `npm run seed`. It pushes the base code and opens 13 PRs. It is safe to run again, since it skips what exists. Delete the branches and close the PRs, or use a new repo, to start fresh.
-8. Wait about one minute for CI to finish, then **start the chat:** `npm start` and open http://localhost:3000.
+
+3. **Set up MongoDB.** You can either run it locally with Docker or use MongoDB Atlas:
+   - **Docker:** `docker run -d -p 27017:27017 mongo:7`
+   - **MongoDB Atlas:** Create a cluster, configure your database user and network access, then copy your connection string. Use this as your MongoDB URL in `.env`.
+
+4. **Install the dependencies:** Run `npm install`. The `openloops-github-pr` package is already included in `package.json`, so npm will install it along with the other dependencies. There is no need to manually download, pack, or place any folders.
+
+5. **Configure your environment:** Copy `.env.example` to `.env` and fill in `GITHUB_TOKEN`, `OPENAI_API_KEY`, your MongoDB connection URL, and the three repo lines (`your-user/pr-sandbox`).
+
+6. **Seed the PRs:** `npm run seed`. It pushes the base code and opens 13 PRs. It is safe to run again, since it skips what exists. Delete the branches and close the PRs, or use a new repo, to start fresh.
+
+7. Wait about one minute for CI to finish, then **start the chat:** `npm start` and open http://localhost:3000.
 
 The sandbox is a tiny calculator. Look at `seeded-prs.json` for the PR numbers.
 
